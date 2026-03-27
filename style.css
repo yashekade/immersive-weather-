@@ -1,0 +1,101 @@
+:root {
+    --primary-blue: #4a90e2;
+    --text-dark: #2c3e50;
+    --text-muted: #7f8c8d;
+    --danger-red: #e74c3c;
+    --card-bg: rgba(255, 255, 255, 0.85); 
+}
+
+body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; font-family: -apple-system, sans-serif; color: var(--text-dark); overflow: hidden; transition: background 1.5s ease; }
+
+/* Interactive Hover Card */
+.weather-card { background: var(--card-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); width: 100%; max-width: 420px; padding: 35px; border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); text-align: center; z-index: 10; position: relative; transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.weather-card:hover { transform: translateY(-5px); box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+
+.card-header h2 { margin-top: 0; color: var(--primary-blue); font-weight: 600; }
+
+/* Search & Autocomplete */
+.search-container { position: relative; margin-bottom: 25px; }
+.search-box { display: flex; gap: 10px; }
+.search-box input { width: 100%; padding: 12px 15px; border: 2px solid #e1e8ed; border-radius: 12px; font-size: 1rem; outline: none; transition: border-color 0.3s; box-sizing: border-box; }
+.search-box input:focus { border-color: var(--primary-blue); }
+
+.suggestions-list { position: absolute; top: 100%; left: 0; right: 0; background: white; border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin: 5px 0 0 0; padding: 0; list-style: none; max-height: 200px; overflow-y: auto; z-index: 20; display: none; text-align: left; }
+.suggestions-list li { padding: 12px 15px; cursor: pointer; border-bottom: 1px solid #eee; transition: background 0.2s; font-size: 0.95rem; }
+.suggestions-list li:hover { background: #f5f6fa; color: var(--primary-blue); padding-left: 20px; }
+
+/* Live Map Preview */
+.map-preview { width: 100%; height: 150px; border-radius: 12px; overflow: hidden; margin-bottom: 20px; display: none; border: 2px solid var(--primary-blue); animation: fadeIn 0.3s ease; pointer-events: none; }
+
+/* Weather Info */
+#city-name { font-size: 2rem; margin: 0 0 5px 0; }
+.temp-container { display: flex; justify-content: center; align-items: flex-start; margin: 10px 0; cursor: default; }
+#temperature { font-size: 5rem; font-weight: 700; line-height: 1; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+.degree { font-size: 2rem; font-weight: 500; color: var(--text-muted); margin-top: 5px; }
+#description { font-size: 1.2rem; color: var(--text-muted); text-transform: capitalize; margin-bottom: 25px; font-weight: 500; }
+
+/* Detailed Grid */
+.extra-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; border-top: 1px solid #e1e8ed; padding-top: 25px; }
+
+/* Interactive Hover Tooltips */
+.detail { display: flex; flex-direction: column; gap: 5px; padding: 10px; border-radius: 12px; position: relative; cursor: pointer; transition: background 0.3s, transform 0.2s; }
+.detail:hover { background: rgba(0, 0, 0, 0.04); transform: scale(1.05); }
+
+/* The Tooltip Bubble */
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%) translateY(10px);
+    background: rgba(30, 40, 50, 0.9); color: white; padding: 6px 12px; border-radius: 8px;
+    font-size: 0.75rem; white-space: nowrap; font-weight: 500;
+    opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 100;
+}
+[data-tooltip]:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.value { font-size: 1.1rem; font-weight: 700; color: var(--primary-blue); }
+.error-msg { color: var(--danger-red); font-size: 0.9rem; margin-top: 15px; display: none; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* =========================================
+   DYNAMIC BACKGROUNDS & PARTICLES
+   ========================================= */
+#animated-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+
+.bg-clear { background: linear-gradient(to bottom, #4DB8FF, #1E90FF); }
+.bg-clouds { background: linear-gradient(to bottom, #8e9eab, #eef2f3); }
+.bg-heavy-clouds { background: linear-gradient(to bottom, #536976, #292E49); }
+.bg-rain { background: linear-gradient(to bottom, #4b6cb7, #182848); }
+.bg-snow { background: linear-gradient(to bottom, #83a4d4, #b6fbff); }
+.bg-thunder { background: linear-gradient(to bottom, #141E30, #243B55); }
+
+/* NEW: The Glowing Sun */
+.sun-element {
+    position: absolute; top: 50px; left: 50px; width: 120px; height: 120px;
+    background: radial-gradient(circle, #fffbe0 0%, #ffdf00 40%, #ff8c00 100%);
+    border-radius: 50%; box-shadow: 0 0 60px 30px rgba(255, 140, 0, 0.4);
+    animation: sunPulse 4s infinite alternate;
+}
+@keyframes sunPulse { 
+    from { transform: scale(1); opacity: 0.9; box-shadow: 0 0 50px 20px rgba(255, 140, 0, 0.4); } 
+    to { transform: scale(1.05); opacity: 1; box-shadow: 0 0 80px 40px rgba(255, 140, 0, 0.6); } 
+}
+
+/* Clouds, Rain, Snow, Thunder (From Previous Step) */
+.cloud-wrapper { position: absolute; animation: drift linear infinite; opacity: 0.8; }
+.cloud-shape { width: 120px; height: 40px; background: #ffffff; border-radius: 50px; position: relative; }
+.cloud-shape::before, .cloud-shape::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
+.cloud-shape::before { width: 60px; height: 60px; top: -25px; left: 15px; }
+.cloud-shape::after { width: 80px; height: 80px; top: -40px; right: 15px; }
+.cloud-dark .cloud-shape { background: #555c66; opacity: 0.9; }
+
+.drop { position: absolute; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.7)); width: 2px; animation: fall linear infinite; }
+.flake { position: absolute; background: #ffffff; border-radius: 50%; filter: blur(1px); animation: snowFall linear infinite; }
+.lightning-flash { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #ffffff; z-index: 5; opacity: 0; pointer-events: none; }
+.spark-active { animation: strobe 0.6s ease-out; }
+
+@keyframes drift { from { transform: translateX(-300px); } to { transform: translateX(110vw); } }
+@keyframes fall { to { transform: translateY(110vh); } }
+@keyframes snowFall { 0% { transform: translateY(-10vh) translateX(0); opacity: 1; } 100% { transform: translateY(110vh) translateX(30px); opacity: 0.2; } }
+@keyframes strobe { 0%, 100% { opacity: 0; } 10%, 40% { opacity: 0.8; } 20% { opacity: 0.1; } 50% { opacity: 1; } 60% { opacity: 0; } }
